@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151d">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>LUMA — Focus Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true"></div>
+  <div class="wallpaper-shade" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="LUMA início">
+        <span class="brand-symbol">L</span>
+        <span class="brand-word">LUMA</span>
+      </a>
+
+      <div class="top-actions">
+        <div class="wallpaper-wrap">
+          <button class="header-button" id="wallpaper-button" type="button" aria-expanded="false" aria-controls="wallpaper-menu">
+            <span class="button-icon" aria-hidden="true">▧</span> Fundo
+          </button>
+          <div class="wallpaper-menu" id="wallpaper-menu" hidden>
+            <div class="menu-title">Escolher wallpaper</div>
+            <div class="wallpaper-options" id="wallpaper-options"></div>
+          </div>
+        </div>
+        <button class="header-button" id="transparency-button" type="button" aria-pressed="false">
+          <span class="button-icon" aria-hidden="true">◌</span> Transparência
+        </button>
+        <button class="header-button focus-mode-button" id="focus-mode-button" type="button" aria-pressed="false">
+          <span class="button-icon" aria-hidden="true">◎</span> Modo foco
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace" id="top">
+      <section class="main-column">
+        <section class="surface timer-card" aria-labelledby="timer-heading">
+          <div class="card-heading timer-heading-row">
+            <div>
+              <p class="eyebrow">SEU ESPAÇO DE TRABALHO</p>
+              <h1 id="timer-heading">Hora de focar.</h1>
+            </div>
+            <span class="session-pill" id="session-pill">FOCO</span>
+          </div>
+
+          <div class="timer-modes" role="group" aria-label="Duração da sessão">
+            <button class="mode-button is-active" type="button" data-mode="focus">Foco <span>25 min</span></button>
+            <button class="mode-button" type="button" data-mode="short">Pausa <span>5 min</span></button>
+            <button class="mode-button" type="button" data-mode="long">Pausa longa <span>15 min</span></button>
+          </div>
+
+          <div class="timer-display-area">
+            <div class="timer-ring" id="timer-ring" role="timer" aria-live="off">
+              <svg class="timer-svg" viewBox="0 0 320 320" aria-hidden="true">
+                <circle class="timer-track" cx="160" cy="160" r="148"></circle>
+                <circle class="timer-progress" id="timer-progress" cx="160" cy="160" r="148"></circle>
+              </svg>
+              <div class="timer-center">
+                <span class="timer-caption" id="timer-caption">TEMPO DE FOCO</span>
+                <span class="time-value" id="time-value">25:00</span>
+                <span class="timer-state" id="timer-state">Pronto para começar</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timer-actions">
+            <button class="primary-button" id="start-button" type="button">Começar</button>
+            <button class="icon-button" id="reset-button" type="button" aria-label="Reiniciar timer" title="Reiniciar">↺</button>
+            <button class="secondary-button" id="add-time-button" type="button">+ 5 min</button>
+          </div>
+
+          <div class="timer-footer">
+            <button class="text-button" id="cycle-button" type="button" aria-pressed="false">Iniciar ciclos automáticos</button>
+            <span class="cycle-progress" id="cycle-progress">0 de 4 focos</span>
+            <span class="today-count">Hoje <strong id="today-count">0</strong> sessões</span>
+          </div>
+
+          <details class="custom-time">
+            <summary>Definir outro tempo</summary>
+            <form class="custom-time-form" id="custom-time-form">
+              <label>Horas<input id="custom-hours" type="number" min="0" max="99" value="0"></label>
+              <label>Minutos<input id="custom-minutes" type="number" min="0" max="59" value="25"></label>
+              <label>Segundos<input id="custom-seconds" type="number" min="0" max="59" value="0"></label>
+              <button class="small-action" type="submit">Aplicar</button>
+            </form>
+          </details>
+        </section>
+
+        <section class="surface tasks-card" aria-labelledby="tasks-heading">
+          <div class="card-heading tasks-heading-row">
+            <div>
+              <p class="eyebrow">PLANEJAMENTO</p>
+              <h2 id="tasks-heading">Tarefas</h2>
+            </div>
+            <span class="task-counter" id="task-counter">0 pendentes</span>
+          </div>
+          <form class="task-form" id="task-form">
+            <input id="task-input" type="text" maxlength="120" placeholder="Adicionar uma tarefa" autocomplete="off" aria-label="Nova tarefa">
+            <button type="submit" aria-label="Adicionar tarefa">+</button>
+          </form>
+          <ul class="task-list" id="task-list"></ul>
+          <p class="task-empty" id="task-empty">Suas tarefas aparecem aqui.</p>
+          <div class="active-task" id="active-task" hidden>
+            <span class="active-dot"></span>
+            <span class="active-task-label">EM FOCO</span>
+            <strong id="active-task-name"></strong>
+            <button id="clear-active-task" type="button" aria-label="Desmarcar tarefa atual">×</button>
+          </div>
+        </section>
+      </section>
+
+      <aside class="side-column">
+        <section class="surface music-card" aria-labelledby="music-heading">
+          <div class="card-heading music-heading-row">
+            <div>
+              <p class="eyebrow">MÚSICA</p>
+              <h2 id="music-heading">Spotify</h2>
+            </div>
+            <span class="spotify-mark" aria-label="Spotify">●</span>
+          </div>
+          <div class="spotify-frame-wrap">
+            <!-- Para trocar a playlist, substitua o ID na URL do src e do link abaixo. -->
+            <iframe
+              id="spotify-frame"
+              title="Playlist do Spotify"
+              src="https://open.spotify.com/embed/playlist/63XyODtHtxreqHCqEPdjll?utm_source=generator&amp;theme=0"
+              width="100%"
+              height="352"
+              frameborder="0"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              allowfullscreen
+              loading="eager"
+              referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <a class="spotify-open-link" href="https://open.spotify.com/playlist/63XyODtHtxreqHCqEPdjll" target="_blank" rel="noopener noreferrer">Abrir no Spotify ↗</a>
+        </section>
+
+        <section class="surface ambience-card" aria-labelledby="ambience-heading">
+          <div class="card-heading ambience-heading-row">
+            <div>
+              <p class="eyebrow">ATMOSFERA</p>
+              <h2 id="ambience-heading">Sons ambientes</h2>
+            </div>
+            <span class="ambience-count" id="ambience-count">0 ativos</span>
+          </div>
+          <div class="ambience-list" id="ambience-list">
+            <div class="ambience-row" data-sound="rain">
+              <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Ativar chuva">▶</button>
+              <span class="sound-name">Chuva</span>
+              <input type="range" min="0" max="100" value="35" aria-label="Volume da chuva">
+            </div>
+            <div class="ambience-row" data-sound="ocean">
+              <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Ativar oceano">▶</button>
+              <span class="sound-name">Oceano</span>
+              <input type="range" min="0" max="100" value="35" aria-label="Volume do oceano">
+            </div>
+            <div class="ambience-row" data-sound="forest">
+              <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Ativar floresta">▶</button>
+              <span class="sound-name">Floresta</span>
+              <input type="range" min="0" max="100" value="30" aria-label="Volume da floresta">
+            </div>
+            <div class="ambience-row" data-sound="fire">
+              <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Ativar lareira">▶</button>
+              <span class="sound-name">Lareira</span>
+              <input type="range" min="0" max="100" value="30" aria-label="Volume da lareira">
+            </div>
+            <div class="ambience-row" data-sound="cafe">
+              <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Ativar café">▶</button>
+              <span class="sound-name">Café</span>
+              <input type="range" min="0" max="100" value="25" aria-label="Volume do café">
+            </div>
+          </div>
+          <p class="ambience-note" id="ambience-note">Você pode combinar mais de um som.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
