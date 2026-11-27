@@ -4,10 +4,16 @@
    A playlist fixa do Spotify fica definida no index.html.
    ================================================================ */
 const WALLPAPERS = [
+  { id: "morning", name: "𐙚", url: "https://i.pinimg.com/1200x/5e/ae/5e/5eae5e653ea5d7ab83d468debaf6e51f.jpg" },
   { id: "morning", name: "𐙚", url: "https://i.pinimg.com/1200x/d2/9f/d5/d29fd566fea22be831c09505a36d0dad.jpg" },
   { id: "mountains", name: "✿", url: "https://i.pinimg.com/1200x/82/2f/d2/822fd216d7f5dda1494c5bbc46d0f1b3.jpg" },
   { id: "lake", name: "☕︎", url: "https://i.pinimg.com/1200x/92/8e/ef/928eef345d8f6d62ec65a0fa47290efe.jpg" },
-  { id: "ocean", name: "ꫂ᭪݁", url: "https://i.pinimg.com/1200x/da/14/d5/da14d5305bc593db9b56a3644036cb02.jpg" }
+  { id: "ocean", name: "ꫂ᭪݁", url: "https://i.pinimg.com/1200x/da/14/d5/da14d5305bc593db9b56a3644036cb02.jpg" },
+  { id: "mountains", name: "✿", url: "https://i.pinimg.com/736x/21/df/f9/21dff90c830abc44b35f9e104100645c.jpg" },
+  { id: "lake", name: "☕︎", url: "https://i.pinimg.com/736x/2d/fa/df/2dfadfa35c3ef613c0f124416c7ad548.jpg" },
+  { id: "morning", name: "𐙚", url: "https://i.pinimg.com/736x/30/58/50/3058501a0fec223a248f5aef51cf262d.jpg" },
+  { id: "mountains", name: "✿", url: "https://i.pinimg.com/736x/27/2a/6f/272a6f24a47f66576f1d25eecb12cab5.jpg" },
+  { id: "lake", name: "☕︎", url: "https://i.pinimg.com/1200x/18/58/36/185836fd5620d1f89553b4737feac59b.jpg" }
 ];
 
 const AMBIENT_SOUNDS = {
